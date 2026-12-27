@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Book–Tax Signal Screen"
+description = "A free browser-based screen that ranks U.S. public companies for review risk from public SEC data, explains every rank in plain language, and lets reviewers check private figures without sending them anywhere."
+version = "1.0.0"
+id = "artifacts/book-tax-signal-screen"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19258
+
+[services.development]
+run = "pnpm --filter @workspace/book-tax-signal-screen run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/book-tax-signal-screen", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/book-tax-signal-screen/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19258"
+BASE_PATH = "/"
